@@ -4,3 +4,8 @@ export const COLORS = {
   INFECTION: '#FF003C', 
   SHOCKWAVE: '#FFFFFF' 
 };
+
+export const CHANNELS = { 
+  CRITICAL: 'critical-alert', 
+  EVENT: 'threat-detected' 
+};
