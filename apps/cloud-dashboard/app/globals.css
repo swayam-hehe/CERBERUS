@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-green: #00FF41;
+  --alert-red: #FF003C;
+  --bg-color: #050505;
+}
+
+body {
+  color: var(--neon-green);
+  background-color: var(--bg-color);
