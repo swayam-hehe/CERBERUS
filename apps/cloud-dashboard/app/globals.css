@@ -11,3 +11,16 @@
 body {
   color: var(--neon-green);
   background-color: var(--bg-color);
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+}
+
+.scanner-line {
+  position: fixed;
+  left: 0;
+  width: 100vw;
+  height: 2px;
