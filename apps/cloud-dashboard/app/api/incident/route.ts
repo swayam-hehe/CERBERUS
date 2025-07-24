@@ -11,3 +11,10 @@ export async function POST(req: Request) {
     appId: process.env.PUSHER_APP_ID!,
     key: process.env.NEXT_PUBLIC_PUSHER_KEY!,
     secret: process.env.PUSHER_SECRET!,
+    cluster: process.env.PUSHER_CLUSTER || 'ap2',
+    useTLS: true,
+  });
+  const payload = await req.json();
+  await pusher.trigger('critical-alert', 'threat-detected', payload);
+  return NextResponse.json({ success: true });
+}
