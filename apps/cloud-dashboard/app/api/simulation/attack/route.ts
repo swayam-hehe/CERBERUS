@@ -13,3 +13,10 @@ export async function POST() {
     machineId: 'CLOUD-SIM-NODE-01',
     fileName: 'wannacry_payload.exe',
     entropyScore: 7.992,
+    hexDump: '4d5a90000300000004000000ffff0000b8000000000000004000000000000000',
+    status: 'ENFORCE',
+    timestamp: Date.now()
+  };
+  await pusher.trigger('critical-alert', 'threat-detected', payload);
+  return NextResponse.json({ success: true, status: 'THREAT_PURGED' });
+}
