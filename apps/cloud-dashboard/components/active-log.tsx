@@ -27,3 +27,13 @@ export default function ActiveLog({ alert }: { alert: any }) {
       </div>
 
       <div className="space-y-1.5 flex-1 overflow-y-auto scrollbar-hide">
+        {logs.map((log, i) => (
+          <div key={i} className={log.includes("CRITICAL") ? "text-[#FF003C] animate-pulse font-bold" : "text-[#00FF41]/60"}>
+            {log}
+          </div>
+        ))}
+        <div ref={bottomRef} />
+      </div>
+    </div>
+  );
+}
