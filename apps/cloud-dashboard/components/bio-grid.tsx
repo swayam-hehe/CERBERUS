@@ -22,3 +22,14 @@ export default function BioGrid({ active }: { active: boolean }) {
 
       {/* UPDATED: Bottom Right Status Indicator 
          - Changed text-[10px] to text-xl (Much bigger)
+         - Added tracking-widest (Wider spacing)
+      */}
+      <div className={cn(
+        "absolute bottom-4 right-4 text-xl font-mono font-black tracking-widest z-20 transition-colors duration-300", 
+        active ? "text-[#FF003C]" : "text-[#00FF41]"
+      )}>
+        {active ? "DETECTED: 7.992 BITS" : "BASELINE: 3.500 BITS"}
+      </div>
+
+      {/* The Grid Mesh */}
+      <div className={cn("grid grid-cols-20 gap-3 p-12 transition-all duration-700 z-10", active && "scale-95 blur-[1px]")}>
