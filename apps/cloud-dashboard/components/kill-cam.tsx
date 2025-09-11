@@ -15,3 +15,11 @@ export default function KillCam({ alert }: { alert: any }) {
           </div>
         </div>
       ) : (
+        <div className="h-full flex flex-col items-center justify-center opacity-20">
+          <div className="w-12 h-12 border-2 border-[#00FF41] rounded-full border-t-transparent animate-spin" />
+          <div className="text-[10px] mt-4 tracking-widest uppercase">Scanning_VMem</div>
+        </div>
+      )}
+    </div>
+  );
+}
