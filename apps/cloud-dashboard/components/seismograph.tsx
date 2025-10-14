@@ -24,3 +24,17 @@ export default function Seismograph({ history, alert }: { history: any[], alert:
         const y = 100 - (d.entropy / 8) * 100; // Map 0-8 entropy to 0-100 height
         return `${x},${y}`;
       }).join(' ')
+    : "0,100 100,100";
+
+  return (
+    <div className={`flex-1 border p-4 relative transition-colors duration-300 ${alert ? "border-[#FF003C]/50 bg-[#FF003C]/10" : "border-[#00FF41]/20 bg-black/60"}`}>
+      <div className={`text-[10px] mb-2 font-bold opacity-60 ${alert ? "text-[#FF003C]" : "text-[#00FF41]"}`}>
+        {alert ? ">>> ANOMALY_DETECTED" : "ENTROPY_SIGNATURE"}
+      </div>
+      
+      <div className="h-32 border-b border-white/10 overflow-hidden relative">
+        <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="none">
+          {/* The Graph Line */}
+          <polyline 
+            fill="none" 
+            stroke={alert ? "#FF003C" : "#00FF41"} 
