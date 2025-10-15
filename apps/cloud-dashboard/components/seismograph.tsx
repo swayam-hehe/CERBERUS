@@ -38,3 +38,16 @@ export default function Seismograph({ history, alert }: { history: any[], alert:
           <polyline 
             fill="none" 
             stroke={alert ? "#FF003C" : "#00FF41"} 
+            strokeWidth={alert ? "2" : "1"} 
+            vectorEffect="non-scaling-stroke"
+            points={points} 
+            className="transition-all duration-300" 
+          />
+        </svg>
+        
+        {/* Baseline Indicator (The "Safe" Zone) */}
+        <div className="absolute top-[55%] left-0 w-full h-[1px] bg-white/10 border-t border-dashed border-white/20" />
+      </div>
+    </div>
+  );
+}
