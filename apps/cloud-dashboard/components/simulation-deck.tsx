@@ -6,3 +6,10 @@ export default function SimulationDeck({ onRefresh }: { onRefresh: () => void })
     onRefresh(); 
   };
   
+  const attack = async () => { 
+    await fetch('/api/simulation/attack', { method: 'POST' }); 
+  };
+
+  return (
+    <div className="flex gap-4 p-4 border border-[#00FF41]/20 bg-black/60 backdrop-blur">
+      <button onClick={train} className="flex-1 p-2 border border-[#00FF41] hover:bg-[#00FF41] hover:text-black transition-all">
