@@ -9,3 +9,14 @@ import { usePusher } from '../../hooks/use-pusher';
 
 
 
+export default function Dashboard() {
+  const pusherData = usePusher('critical-alert', 'threat-detected');
+  const [alert, setAlert] = useState<any>(null);
+  const [history, setHistory] = useState([]);
+  const [initialized, setInitialized] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+
+
+  const refreshHistory = async () => {
+    
