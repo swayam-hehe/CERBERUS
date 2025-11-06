@@ -20,3 +20,14 @@ export default function Dashboard() {
 
   const refreshHistory = async () => {
     
+ 
+    const res = await fetch('/api/simulation/history', { cache: 'no-store' });
+    const data = await res.json();
+    setHistory(data);
+  };
+
+  useEffect(() => { if (initialized) refreshHistory(); }, [initialized]);
+
+  useEffect(() => { 
+    if (pusherData) {
+      setAlert(pusherData);
