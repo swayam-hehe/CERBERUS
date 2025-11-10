@@ -31,3 +31,14 @@ export default function Dashboard() {
   useEffect(() => { 
     if (pusherData) {
       setAlert(pusherData);
+      if (audioRef.current && initialized) { 
+        audioRef.current.currentTime = 0; 
+        audioRef.current.play(); 
+      }
+      setTimeout(() => setAlert(null), 6000);
+    }
+  }, [pusherData, initialized]);
+
+  return (
+    <main className={`relative h-screen w-screen p-6 transition-colors duration-1000 ${alert ? 'bg-red-950/40' : 'bg-black'}`}>
+      {!initialized && (
