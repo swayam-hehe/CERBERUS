@@ -42,3 +42,14 @@ export default function Dashboard() {
   return (
     <main className={`relative h-screen w-screen p-6 transition-colors duration-1000 ${alert ? 'bg-red-950/40' : 'bg-black'}`}>
       {!initialized && (
+        <div className="absolute inset-0 z-[100] bg-black/90 flex flex-col items-center justify-center backdrop-blur-md">
+          <button onClick={() => setInitialized(true)} className="bg-[#00FF41] text-black px-10 py-4 font-black">
+            Initialize Cerberus Mesh
+          </button>
+        </div>
+      )}
+      <audio ref={audioRef} src="/alerts.mp3" preload="auto" />
+      <div className="scanner-line" />
+      <div className="grid grid-cols-12 grid-rows-6 gap-6 h-[88vh] relative z-10">
+        <div className="col-span-3 row-span-4"><KillCam alert={alert} /></div>
+        <div className="col-span-6 row-span-5"><BioGrid active={!!alert} /></div>
