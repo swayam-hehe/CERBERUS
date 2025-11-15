@@ -53,3 +53,14 @@ export default function Dashboard() {
       <div className="grid grid-cols-12 grid-rows-6 gap-6 h-[88vh] relative z-10">
         <div className="col-span-3 row-span-4"><KillCam alert={alert} /></div>
         <div className="col-span-6 row-span-5"><BioGrid active={!!alert} /></div>
+        <div className="col-span-3 row-span-5 flex flex-col gap-6">
+          <Seismograph history={history} alert={alert} />
+          <ActiveLog alert={alert} />
+        </div>
+        <div className="col-span-3 row-span-2 self-end">
+          <SimulationDeck onRefresh={refreshHistory} />
+        </div>
+      </div>
+    </main>
+  );
+}
