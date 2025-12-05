@@ -50,3 +50,54 @@ Day 0, 9:00 AM: New ransomware "CryptoLocker 2.0" released
 Day 0, 9:15 AM: First victim infected, files encrypted
 Day 0, 2:00 PM: Security researchers obtain sample
 Day 0, 6:00 PM: Signature created and tested
+Day 1, 8:00 AM: Database update pushed to users
+Result: 23 hours of zero protection, thousands infected
+```
+
+### Behavioral Analysis (Heuristics)
+
+**How It Works:**
+```
+1. Monitor program behavior (file access patterns, registry changes)
+2. Compare against "suspicious behavior" rules
+3. If behavior matches known attack patterns → Block
+```
+
+**Limitations:**
+- ❌ High false positive rate (10-15%): Legitimate software flagged
+- ❌ Requires manual rule creation for each attack type
+- ❌ Sophisticated ransomware can mimic normal behavior
+- ❌ Slow-burn attacks (encrypt 1 file/hour) evade detection
+- ❌ Rules become outdated as attackers adapt
+
+### Machine Learning-Based Detection
+
+**How It Works:**
+```
+1. Collect millions of malware samples (labeled dataset)
+2. Train neural network to recognize malware patterns
+3. Deploy model to scan files
+4. If ML model predicts "malware" → Block
+```
+
+**Limitations:**
+- ❌ Requires expensive labeled training data
+- ❌ Black-box models (no one knows WHY it flagged a file)
+- ❌ Vulnerable to adversarial attacks (slight file modifications bypass detection)
+- ❌ Needs constant retraining as new threats emerge
+- ❌ False positive rate still 5-10%
+
+---
+
+## 🛡️ Why Entropy Detection is Superior for Unknown Threats
+
+### The Fundamental Difference
+
+**Traditional Approach:** "Have I seen this threat before?"
+**Entropy Approach:** "Does this file exhibit the mathematical property of encryption?"
+
+### How Entropy Detection Works
+
+```
+1. File is written/modified
+2. Calculate Shannon Entropy: H(X) = -Σ P(xi) × log₂(P(xi))
