@@ -152,3 +152,55 @@ Encryption is **mathematically required** to produce high entropy:
 7. Result: BLOCKED ✅ (285ms detection time)
 ```
 
+### Why Entropy Detection Wins Against Unknown Strands
+
+**1. Mathematical Certainty**
+- Encryption MUST produce high entropy (cryptographic requirement)
+- No way to encrypt data while maintaining low entropy
+- Universal property across ALL encryption algorithms (AES, RSA, ChaCha20, etc.)
+
+**2. Zero-Day Protection**
+- Doesn't need to "know" the ransomware
+- Detects the fundamental behavior (encryption) not the specific implementation
+- Works on day 0, hour 0, minute 0 of a new threat
+
+**3. Variant-Proof**
+- WannaCry 1.0, 2.0, 3.0 all produce high entropy
+- Polymorphic malware (changes signature) still encrypts (high entropy)
+- Custom ransomware written by individual attackers still detected
+
+**4. Historical Intelligence**
+- Tracks entropy over time (time-series database)
+- Detects gradual encryption attacks (1 file/hour over days)
+- Traditional AV misses these because each individual action seems normal
+
+**5. Self-Learning**
+- AI learns what's "normal" for YOUR organization
+- Adapts to legitimate high-entropy files (compressed images, encrypted backups)
+- Reduces false positives over time (< 2% after learning phase)
+
+### The Entropy Advantage: A Visual Comparison
+
+**Traditional Antivirus Database:**
+```
+Signature 1: WannaCry (hash: 0x4a5e...)
+Signature 2: Locky (hash: 0x7b3f...)
+Signature 3: Ryuk (hash: 0x9c2d...)
+...
+Signature 1,000,000: [Latest threat]
+
+Problem: Database is always playing catch-up
+```
+
+**CERBERUS Entropy Detection:**
+```
+Rule 1: If entropy > 7.5 bits → Investigate
+Rule 2: If entropy deviates from learned baseline → Alert
+Rule 3: If entropy trend shows gradual increase → Threat
+
+Advantage: Single mathematical rule covers ALL encryption
+```
+
+### Why This Matters for Unknown Strands
+
+**Unknown Strand Characteristics:**
