@@ -204,3 +204,55 @@ Advantage: Single mathematical rule covers ALL encryption
 ### Why This Matters for Unknown Strands
 
 **Unknown Strand Characteristics:**
+- Never seen before (no signature)
+- Unique code structure (behavioral analysis fails)
+- Custom encryption algorithm (ML model never trained on it)
+- Sophisticated evasion techniques (mimics normal behavior)
+
+**Entropy Detection Response:**
+- ✅ Doesn't matter if never seen before
+- ✅ Doesn't matter what the code looks like
+- ✅ Doesn't matter which encryption algorithm is used
+- ✅ Doesn't matter how sophisticated the evasion is
+
+**If it encrypts, it produces high entropy. If it produces high entropy, CERBERUS detects it.**
+
+---
+## 💡 Our Solution
+
+**CERBERUS** is an **AI-driven self-supervised ransomware detection system** that doesn't rely on signatures or prior knowledge of threats. Instead, it uses **Shannon Entropy Analysis** combined with **machine learning pattern recognition** - a mathematical approach that detects the fundamental characteristic of all ransomware: **high randomness from encryption**.
+
+### Why AI + Shannon Entropy?
+
+- **Encrypted files have entropy scores of 7.5-8.0 bits** (near-perfect randomness)
+- **Normal files average 3.0-5.0 bits** (structured, predictable data)
+- **Zero-day proof**: Detects ANY encryption, even unknown ransomware variants
+- **AI-powered self-learning**: Establishes baseline entropy patterns without manual training
+- **Intelligent anomaly detection**: Uses statistical learning to identify deviations from learned patterns
+- **Adaptive thresholds**: System automatically adjusts detection sensitivity based on historical data
+
+---
+
+## ✨ Key Features
+
+### 🧬 AI-Powered Real-Time Threat Detection
+- **Sub-second AI inference** from file write to threat classification
+- **Machine learning-based** entropy monitoring across distributed systems
+- **Intelligent threat scoring** using probabilistic models
+- Automatic threat isolation in ENFORCE mode with confidence thresholds
+
+### 🎨 Holographic Visualization Dashboard
+- **Bio-Grid Mesh**: 400-node holographic display showing system health
+- **Entropy Seismograph**: Real-time entropy signature plotting
+- **Kill Cam**: Forensic memory dumps of neutralized threats
+- **Active Core Log**: Live system event streaming
+
+### 🤖 AI-Powered Self-Supervised Learning with Entropy History Tracking
+- **Machine learning algorithm continuously tracks and learns** from entropy patterns across all file operations
+- Builds a **time-series entropy database** to establish dynamic baselines using statistical learning
+- **AI-driven historical analysis** identifies gradual drift and emerging threat patterns
+- **Unsupervised learning**: No manual labeling or training data required
+- **Adaptive intelligence**: System evolves and adapts to organizational file patterns over time
+- **Neural pattern recognition** from 50+ historical data points for intelligent anomaly detection
+- **Probabilistic threat scoring**: Uses Bayesian inference to calculate threat likelihood based on learned distributions
+
