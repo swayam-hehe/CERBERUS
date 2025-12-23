@@ -307,3 +307,54 @@ Advantage: Single mathematical rule covers ALL encryption
 
 ---
 
+## 🧮 The AI & Math Behind CERBERUS
+
+### Shannon Entropy Formula (Feature Extraction)
+
+```
+H(X) = -Σ P(xi) × log₂(P(xi))
+```
+
+Where:
+- `H(X)` = Entropy in bits per byte (primary AI feature)
+- `P(xi)` = Probability of byte value `i` occurring
+- Maximum entropy = **8.0 bits** (perfectly random/encrypted)
+
+### AI-Driven Anomaly Detection
+
+CERBERUS uses **unsupervised machine learning** to detect threats:
+
+```typescript
+// 1. Feature Extraction: Calculate entropy
+const entropy = calculateShannonEntropy(fileBuffer);
+
+// 2. Statistical Learning: Compare against learned distribution
+const historicalMean = calculateMean(entropyHistory);
+const historicalStdDev = calculateStdDev(entropyHistory);
+const zScore = (entropy - historicalMean) / historicalStdDev;
+
+// 3. AI-Powered Classification
+if (entropy > 7.5 || zScore > 3.0) {
+  // Anomaly detected using both absolute threshold and statistical deviation
+  status = "THREAT_DETECTED";
+  confidenceScore = calculateBayesianProbability(entropy, entropyHistory);
+  action = mode === "ENFORCE" ? "TERMINATE" : "AUDIT";
+}
+```
+
+### Machine Learning Pipeline
+
+1. **Data Collection**: Every file operation generates an entropy data point
+2. **Feature Engineering**: Shannon entropy serves as the primary feature vector
+3. **Unsupervised Learning**: System builds statistical models of "normal" behavior
+4. **Anomaly Detection**: New files are scored against learned distributions
+5. **Continuous Improvement**: Model updates with each new data point (online learning)
+
+### Example Entropy Scores
+
+| File Type | Typical Entropy | Status |
+|-----------|----------------|--------|
+| `.txt` (Plain text) | 3.2 - 4.5 | ✅ Safe |
+| `.jpg` (Compressed) | 7.2 - 7.6 | ⚠️ Monitor |
+| `.exe` (Executable) | 5.8 - 6.5 | ✅ Safe |
+| **Ransomware encrypted** | **7.9 - 8.0** | 🚨 **THREAT** |
