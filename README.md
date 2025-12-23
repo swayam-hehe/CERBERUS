@@ -256,3 +256,54 @@ Advantage: Single mathematical rule covers ALL encryption
 - **Neural pattern recognition** from 50+ historical data points for intelligent anomaly detection
 - **Probabilistic threat scoring**: Uses Bayesian inference to calculate threat likelihood based on learned distributions
 
+### ⚡ Dual Operation Modes
+- **AUDIT**: Monitor and log threats without intervention
+- **ENFORCE**: Automatic threat termination and quarantine
+
+### 🌐 Cloud-Native Architecture
+- Distributed agent deployment across infrastructure
+- Centralized dashboard for multi-node monitoring
+- PostgreSQL-backed historical analysis
+- Real-time WebSocket communication via Pusher
+
+---
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    CERBERUS DASHBOARD                        │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐      │
+│  │   Bio-Grid   │  │  Seismograph │  │   Kill Cam   │      │
+│  │     Mesh     │  │   (History)  │  │  (Forensics) │      │
+│  └──────────────┘  └──────────────┘  └──────────────┘      │
+└─────────────────────────────────────────────────────────────┘
+                            ▲
+                            │ Pusher WebSocket
+                            │ (Real-time Events)
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    API LAYER (Next.js)                       │
+│  /api/incident  │  /api/simulation/train  │  /api/history   │
+└─────────────────────────────────────────────────────────────┘
+                            ▲
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│         VERCEL POSTGRES (Entropy History Database)           │
+│  Stores: entropy_score, timestamp, file_path, is_anomaly    │
+│  ► Tracks entropy evolution over time                        │
+│  ► Enables pattern recognition & baseline learning           │
+│  ► Powers historical analysis & trend detection              │
+└─────────────────────────────────────────────────────────────┘
+                            ▲
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  DISTRIBUTED AGENTS                          │
+│  Monitor file systems → Calculate entropy → Report threats  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
