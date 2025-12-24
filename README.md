@@ -358,3 +358,55 @@ if (entropy > 7.5 || zScore > 3.0) {
 | `.jpg` (Compressed) | 7.2 - 7.6 | ⚠️ Monitor |
 | `.exe` (Executable) | 5.8 - 6.5 | ✅ Safe |
 | **Ransomware encrypted** | **7.9 - 8.0** | 🚨 **THREAT** |
+
+---
+
+## �  Project Structure
+
+```
+cerberus/
+├── apps/
+│   └── cloud-dashboard/              # Main Next.js application
+│       ├── app/                      # Next.js 14 App Router
+│       │   ├── api/                  # API Routes (serverless functions)
+│       │   │   ├── incident/
+│       │   │   │   └── route.ts      # Receives threat reports from agents
+│       │   │   └── simulation/
+│       │   │       ├── attack/
+│       │   │       │   └── route.ts  # Simulates ransomware attack (7.992 entropy)
+│       │   │       ├── history/
+│       │   │       │   └── route.ts  # Fetches entropy history from PostgreSQL
+│       │   │       └── train/
+│       │   │           └── route.ts  # Adds normal entropy data to history
+│       │   ├── dashboard/
+│       │   │   └── page.tsx          # Main dashboard UI with all components
+│       │   ├── actions.ts            # Server actions for remote API calls
+│       │   ├── globals.css           # Global styles (scanner line, grid pattern)
+│       │   ├── layout.tsx            # Root layout with metadata
+│       │   └── page.tsx              # Landing page with "Initialize Link" button
+│       │
+│       ├── components/               # React UI components
+│       │   ├── active-log.tsx        # Scrolling terminal-style system log
+│       │   ├── bio-grid.tsx          # 400-node holographic mesh visualization
+│       │   ├── kill-cam.tsx          # Forensic hex dump viewer
+│       │   ├── seismograph.tsx       # Entropy history graph (learning engine)
+│       │   └── simulation-deck.tsx   # Control panel (Train/Attack buttons)
+│       │
+│       ├── hooks/
+│       │   └── use-pusher.ts         # Custom hook for Pusher WebSocket connection
+│       │
+│       ├── lib/
+│       │   ├── entropy.ts            # Shannon Entropy calculation algorithm
+│       │   └── utils.ts              # Utility functions (cn for className merging)
+│       │
+│       ├── public/
+│       │   └── alerts.mp3            # Alert sound effect for threats
+│       │
+│       ├── package.json              # Dependencies and scripts
+│       ├── tsconfig.json             # TypeScript configuration
+│       ├── tailwind.config.js        # Tailwind CSS config (neon colors, grid-20)
+│       ├── postcss.config.js         # PostCSS configuration
+│       └── next-env.d.ts             # Next.js TypeScript declarations
+│
+└── shared/                           # Shared types and constants
+    ├── constants.ts                  # Color scheme and Pusher channel names
