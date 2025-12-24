@@ -410,3 +410,55 @@ cerberus/
 │
 └── shared/                           # Shared types and constants
     ├── constants.ts                  # Color scheme and Pusher channel names
+    └── types.ts                      # TypeScript interfaces (IncidentPayload)
+```
+
+### Key File Descriptions
+
+#### API Routes (`app/api/`)
+- **`incident/route.ts`**: Authenticates and receives threat reports from distributed agents, broadcasts via Pusher
+- **`simulation/attack/route.ts`**: Triggers a simulated WannaCry-level threat (7.992 entropy) for testing
+- **`simulation/train/route.ts`**: Generates normal entropy data (3.2-3.8) and stores in PostgreSQL for baseline learning
+- **`simulation/history/route.ts`**: Queries last 50 entropy records from database for Seismograph visualization
+
+#### Components (`components/`)
+- **`bio-grid.tsx`**: 400-dot mesh that pulses red during threats, white during recovery, green at baseline
+- **`seismograph.tsx`**: Plots entropy history from database + live threat spikes; core of historical learning
+- **`kill-cam.tsx`**: Shows hex dumps of detected files with "THREAT PURGED" overlay in ENFORCE mode
+- **`active-log.tsx`**: Real-time scrolling log showing integrity checks and critical alerts
+- **`simulation-deck.tsx`**: Control buttons to train system or inject test threats
+
+#### Core Logic (`lib/`)
+- **`entropy.ts`**: Implements Shannon Entropy formula (AI feature extraction): `H(X) = -Σ P(xi) × log₂(P(xi))`
+- **`utils.ts`**: Tailwind className merger for conditional styling
+
+#### AI/ML Components
+- **`seismograph.tsx`**: Visualizes the AI learning process and statistical anomaly detection
+- **`simulation/history/route.ts`**: Provides training data for the unsupervised learning algorithm
+- **`simulation/train/route.ts`**: Generates labeled "normal" data points for baseline learning
+- **PostgreSQL Database**: Serves as the training dataset and feature store for the ML model
+
+#### Shared (`shared/`)
+- **`constants.ts`**: Defines color palette (#00FF41 green, #FF003C red) and Pusher channels
+- **`types.ts`**: TypeScript interface for incident payloads (machineId, fileName, entropyScore, etc.)
+
+#### Configuration
+- **`tailwind.config.js`**: Custom 20-column grid for Bio-Grid, neon color definitions
+- **`tsconfig.json`**: TypeScript strict mode disabled for rapid prototyping
+- **`package.json`**: Dependencies include Pusher, Vercel Postgres, Next.js 14, Tailwind
+
+---
+
+## 🚀 Tech Stack
+
+### Frontend
+- **Next.js 14** - React framework with App Router
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first styling with custom cyberpunk theme
+- **Pusher.js** - Real-time WebSocket client
+
+### Backend
+- **Next.js API Routes** - Serverless API endpoints
+- **Pusher** - Real-time pub/sub messaging
+- **Vercel Postgres** - Managed PostgreSQL database
+- **Server Actions** - Type-safe server mutations
