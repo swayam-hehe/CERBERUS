@@ -462,3 +462,54 @@ cerberus/
 - **Pusher** - Real-time pub/sub messaging
 - **Vercel Postgres** - Managed PostgreSQL database
 - **Server Actions** - Type-safe server mutations
+
+### Security
+- **Agent authentication** via `x-agent-secret` header
+- **Environment-based secrets** management
+- **TLS encryption** for all communications
+
+---
+
+## 📊 What Makes CERBERUS Unique
+
+### 1. **Zero-Day Protection with Historical Context**
+Unlike signature-based antivirus, CERBERUS detects the *behavior* of encryption, not specific malware patterns. By **tracking entropy history**, it catches:
+- WannaCry variants and custom ransomware
+- **Gradual encryption attacks** (slow-burn ransomware that encrypts files over days)
+- Fileless attacks and unknown zero-day threats
+- **Behavioral anomalies** detected through historical pattern analysis
+- Threats that evade traditional detection by comparing against learned baselines
+
+### 2. **AI-Powered Self-Supervised Learning with Historical Intelligence**
+No labeled datasets or manual training required. The **machine learning system**:
+- **Tracks every file's entropy over time** in a PostgreSQL time-series database (training data)
+- Uses **unsupervised learning algorithms** to build statistical models of normal behavior
+- **Learns from historical patterns** using time-series analysis to detect gradual encryption attempts
+- Employs **anomaly detection algorithms** (Z-score, IQR, statistical deviation) to identify threats
+- Implements **online learning**: Model continuously updates with new data points
+- Adapts to your specific environment with **reinforcement feedback loops**
+- **50+ data point analysis** for statistical confidence using **Bayesian inference**
+- **Adaptive thresholds**: AI automatically adjusts sensitivity based on environmental patterns
+
+### 3. **Cinematic UX**
+Not just functional - it's *beautiful*. The dashboard features:
+- Matrix-inspired scanner lines
+- Pulsing bio-grid mesh visualization
+- Real-time threat animations
+- Cyberpunk color scheme (#00FF41 neon green)
+
+### 4. **Production-Ready**
+- Cloud-native deployment on Vercel
+- Horizontal scaling via distributed agents
+- PostgreSQL for reliable data persistence
+- Sub-second threat detection latency
+
+### 5. **Dual-Mode Operation**
+- **AUDIT mode** for compliance and monitoring
+- **ENFORCE mode** for active threat response
+- Seamless switching without system restart
+
+---
+
+## 🎮 Quick Start
+
