@@ -513,3 +513,54 @@ Not just functional - it's *beautiful*. The dashboard features:
 
 ## 🎮 Quick Start
 
+### Prerequisites
+```bash
+Node.js 18+
+PostgreSQL database
+Pusher account (free tier works)
+```
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/cerberus.git
+cd cerberus/apps/cloud-dashboard
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+cp .env.example .env.local
+```
+
+### Environment Variables
+
+```env
+# Pusher Configuration
+NEXT_PUBLIC_PUSHER_KEY=your_pusher_key
+PUSHER_APP_ID=your_app_id
+PUSHER_SECRET=your_pusher_secret
+PUSHER_CLUSTER=ap2
+
+# Database
+POSTGRES_URL=your_postgres_connection_string
+
+# Security
+AGENT_SECRET_TOKEN=your_secure_random_token
+```
+
+### Database Setup
+
+```sql
+CREATE TABLE file_history (
+  id SERIAL PRIMARY KEY,
+  timestamp BIGINT NOT NULL,
+  file_path VARCHAR(512) NOT NULL,
+  entropy_score DECIMAL(4,3) NOT NULL,
+  is_anomaly BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE INDEX idx_timestamp ON file_history(timestamp);
+```
