@@ -616,3 +616,55 @@ Click **"INJECT PATHOGEN"** to simulate ransomware:
 400-node holographic visualization that pulses red during threats and white during recovery. Each node represents a monitoring point in your infrastructure.
 
 ### Entropy Seismograph (AI Learning Engine Visualization)
+Real-time line graph plotting entropy scores over time from the PostgreSQL history database. Shows **AI-learned baseline patterns** with live threat spikes overlaid. The **machine learning system** continuously analyzes this historical data to:
+- Establish "normal" entropy distributions using **statistical learning**
+- Detect gradual encryption attempts (slow-burn ransomware) via **time-series anomaly detection**
+- Identify statistical anomalies using **Z-score analysis** and deviation from learned patterns
+- Visualize entropy evolution and **AI model confidence** across 50+ training data points
+- Display **adaptive threshold lines** that adjust based on learned behavior
+
+### Kill Cam (Forensic Viewer)
+Displays hex dumps of detected threats with "THREAT PURGED" overlay in ENFORCE mode. Provides forensic evidence for incident response.
+
+### Active Core Log
+Scrolling terminal-style log showing system events, integrity checks, and critical alerts.
+
+### Simulation Deck
+Control panel for training the system and testing threat detection capabilities.
+
+---
+
+## 🔮 Future AI Enhancements
+
+- [ ] **Deep learning models** (LSTM/Transformer) trained on entropy sequences for predictive threat detection
+- [ ] **Multi-feature ML**: Combine entropy with file size, access patterns, user behavior
+- [ ] **Ensemble learning**: Multiple AI models voting on threat classification
+- [ ] **Reinforcement learning**: System learns optimal response strategies from outcomes
+- [ ] **Neural network-based** anomaly scoring with confidence intervals
+- [ ] **Clustering algorithms** (K-means, DBSCAN) to identify threat families
+- [ ] **Federated learning**: Share threat intelligence across organizations without exposing data
+- [ ] **Explainable AI dashboard**: Visualize why the AI flagged specific files
+- [ ] **Automated hyperparameter tuning** using genetic algorithms
+- [ ] **Transfer learning**: Pre-trained models for faster deployment in new environments
+- [ ] **AI-powered incident response**: Automated playbook selection based on threat characteristics
+- [ ] **Predictive analytics**: Forecast potential attack windows based on historical patterns
+
+---
+
+## 🏆 Hackathon Highlights
+
+### Innovation
+- **AI-first approach**: Novel application of machine learning and information theory to cybersecurity
+- **Unsupervised learning architecture**: No labeled datasets required, system learns autonomously
+- **Time-series entropy tracking** with statistical learning for historical pattern recognition
+- **Online learning algorithm** that **improves accuracy over time** with each data point
+- Real-time visualization of AI decision-making and abstract mathematical concepts
+- **Continuous learning engine** that builds threat intelligence from operational data
+- **Adaptive AI**: System automatically tunes detection thresholds using statistical analysis
+
+### Technical Excellence
+- **Production-grade AI/ML architecture** with cloud-native design
+- **Unsupervised learning implementation** using statistical methods
+- Type-safe full-stack TypeScript implementation
+- Real-time WebSocket communication at scale
+- **Online learning algorithm** that continuously improves
