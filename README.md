@@ -668,3 +668,54 @@ Control panel for training the system and testing threat detection capabilities.
 - Type-safe full-stack TypeScript implementation
 - Real-time WebSocket communication at scale
 - **Online learning algorithm** that continuously improves
+- **Time-series anomaly detection** using statistical analysis
+
+### User Experience
+- Cinematic, engaging interface that makes security monitoring exciting
+- Intuitive controls for both technical and non-technical users
+- Responsive design that works on any screen size
+
+### Real-World Impact
+- Addresses a $20B/year problem
+- Deployable to production immediately
+- Scalable from single machines to enterprise infrastructure
+
+---
+
+## 👥 Team
+
+Built with ❤️ by
+
+- **Shashwat Shekhar** 
+- **Swayam Sawant** 
+---
+
+## 📄 License
+
+MIT License - feel free to use this in your own projects!
+
+---
+
+## 🙏 Acknowledgments
+
+- Shannon's Information Theory (1948)
+- The cybersecurity community
+- Open source contributors
+- Hackathon organizers
+
+---
+
+<div align="center">
+
+**CERBERUS** - Because your data deserves a guardian.
+
+Made with 🛡️ at FrostByte 2026
+
+</div>
+
+
+
+
+
+
+
